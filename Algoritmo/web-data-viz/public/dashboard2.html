@@ -116,7 +116,7 @@
 
                     <div class="barra-progresso">
 
-                        <span style="width: 71%"></span>
+                        <span id="barraOcupacao" style="width: 0%"></span>
 
                     </div>
 
@@ -164,12 +164,12 @@
 
 
 
-                <article class="kpi-card alerta-critico">
+                <article class="kpi-card" id="kpiNivelCard">
 
 
                     <div class="kpi-topo">
 
-                        <span>Média mínima · 12 dias</span>
+                        <span>Nível de ocupação</span>
 
                         <span class="kpi-icone">!</span>
 
@@ -177,14 +177,14 @@
 
 
 
-                    <h2>
-                        21%
+                    <h2 id="kpiNivelRisco">
+                        Normal
                     </h2>
 
 
 
                     <p class="texto-alerta">
-                        Menor nível de ocupação registrado
+                        Risco (abaixo de 40%), Normal (entre 40% e 80%) e Atenção (acima de 80%)
                     </p>
 
 
@@ -203,8 +203,8 @@
                     </span>
 
 
-                    <h2>
-                        Silo principal #01
+                    <h2 id="nomeSiloResumo">
+                        -
                     </h2>
 
 
@@ -228,7 +228,7 @@
 
 
                     <strong>
-                        24,85 
+                        <span id="capacidadeUtilizadaResumo">-</span>
                         <small>
                             de 35 t
                         </small>
@@ -249,7 +249,7 @@
 
 
                     <strong>
-                        10,15 
+                        <span id="espacoDisponivelResumo">-</span>
                         <small>
                             toneladas
                         </small>
@@ -269,13 +269,13 @@
 
                     <div>
 
-                        <strong>
-                            Monitoramento ativo
+                        <strong id="statusSiloTexto">
+                            -
                         </strong>
 
 
-                        <small>
-                            Indicadores disponíveis
+                        <small id="statusSiloDetalhe">
+                            -
                         </small>
 
                     </div>
@@ -425,334 +425,167 @@
             </div>
         </div>
     <script>
-
-    const CAPACIDADE_MAX_SILO_TON = 35;
-    const PRECO_TONELADA_SOJA = 2150.00;
-    const percentualAtual = 71;
-
-
-    const volumeAtualTon = (CAPACIDADE_MAX_SILO_TON * percentualAtual) / 100;
-    const valorTotalEstoque = volumeAtualTon * PRECO_TONELADA_SOJA;
-
-
-
-    document.getElementById('kpiOcupacao').textContent =
-        `${percentualAtual}%`;
-
-
-    document.getElementById('kpiVolume').textContent =
-        `${volumeAtualTon.toLocaleString('pt-BR', {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        })} t`;
-
-
-
-    document.getElementById('kpiValorMonetario').textContent =
-        valorTotalEstoque.toLocaleString('pt-BR', {
-            style: 'currency',
-            currency: 'BRL'
-        });
-
-
-
-
-
-    const dias = [
-        '1º dia',
-        '2º dia',
-        '3º dia',
-        '4º dia',
-        '5º dia',
-        '6º dia',
-        '7º dia',
-        '8º dia',
-        '9º dia',
-        '10º dia',
-        '11º dia',
-        '12º dia'
-    ];
-
-
-
-    const ocupacao = [
-        67,
-        70,
-        84,
-        70,
-        65,
-        54,
-        48,
-        21,
-        31,
-        40,
-        58,
-        71
-    ];
-
-
-
-    const contextoGrafico = document.getElementById('graficoLinhas');
-
-
-
-    const grafico = new Chart(contextoGrafico, {
-
-
-        type: 'line',
-
-
-
-        data: {
-
-
-            labels: dias,
-
-
-
-            datasets: [{
-
-                label: 'Ocupação do silo',
-
-
-                data: ocupacao,
-
-
-                borderColor: '#23833b',
-
-
-                backgroundColor: 'rgba(35, 131, 59, 0.10)',
-
-
-                borderWidth: 3,
-
-
-                pointRadius: 4,
-
-
-                pointHoverRadius: 7,
-
-
-                pointBackgroundColor: '#23833b',
-
-
-                pointBorderColor: '#ffffff',
-
-
-                pointBorderWidth: 2,
-
-
-                fill: true,
-
-
-                tension: 0.35
-
-
-            }]
-
-        },
-
-
-
-
-
-        options: {
-
-
-            responsive: true,
-
-
-            maintainAspectRatio: false,
-
-
-
-            interaction: {
-
-                intersect: false,
-
-                mode: 'index'
-
-            },
-
-
-
-            plugins: {
-
-
-
-                legend: {
-
-                    display: false
-
-                },
-
-
-
-                tooltip: {
-
-
-
-                    backgroundColor: '#173d27',
-
-
-                    padding: 12,
-
-
-                    displayColors: false,
-
-
-
-                    callbacks: {
-
-
-                        label: function(context) {
-
-
-                            return `Ocupação: ${context.parsed.y}%`;
-
-                        }
-
-
-                    }
-
-
-                }
-
-
-            },
-
-
-
-
-
-            scales: {
-
-
-
-                x: {
-
-
-                    grid: {
-
-                        display: false
-
-                    },
-
-
-                    ticks: {
-
-                        color: '#748078'
-
-                    }
-
-
-                },
-
-
-
-
-
-                y: {
-
-
-
-                    beginAtZero: true,
-
-
-                    max: 100,
-
-
-
-                    title: {
-
-
-
-                        display: true,
-
-
-                        text: 'Ocupação (%)',
-
-
-                        color: '#66736a',
-
-
-                        font: {
-
-                            weight: '600'
-
-                        }
-
-
-                    },
-
-
-
-                    ticks: {
-
-
-
-                        color: '#748078',
-
-
-                        callback: function(value) {
-
-                            return `${value}%`;
-
-                        },
-
-
-                        stepSize: 20
-
-
-                    },
-
-
-
-                    grid: {
-
-                        color: 'rgba(30, 60, 40, 0.08)'
-
-                    }
-
-
-                }
-
-
-            }
-
-
+        const contextoGrafico = document.getElementById("graficoLinhas");
+        const filtroPeriodo = document.getElementById("filtroPeriodo");
+        const idUsuario = sessionStorage.ID_USUARIO;
+
+        if (!idUsuario) {
+            window.location.href = "login.html";
         }
 
-
-    });
-
-
-
-
-
-    document.getElementById('filtroPeriodo')
-        .addEventListener('change', function () {
-
-
-
-            const quantidade = Number(this.value);
-
-
-
-            grafico.data.labels =
-                dias.slice(-quantidade);
-
-
-
-            grafico.data.datasets[0].data =
-                ocupacao.slice(-quantidade);
-
-
-
-            grafico.update();
-
-
+        const grafico = new Chart(contextoGrafico, {
+            type: "line",
+            data: {
+                labels: [],
+                datasets: [{
+                    label: "Ocupação do silo",
+                    data: [],
+                    borderColor: "#23833b",
+                    backgroundColor: "rgba(35, 131, 59, 0.10)",
+                    borderWidth: 3,
+                    pointRadius: 4,
+                    pointHoverRadius: 7,
+                    pointBackgroundColor: "#23833b",
+                    pointBorderColor: "#ffffff",
+                    pointBorderWidth: 2,
+                    fill: true,
+                    tension: 0.35,
+                }],
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    intersect: false,
+                    mode: "index",
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: "#173d27",
+                        padding: 12,
+                        displayColors: false,
+                        callbacks: {
+                            label: function (context) {
+                                return `Ocupação: ${context.parsed.y}%`;
+                            },
+                        },
+                    },
+                },
+                scales: {
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: "#748078" },
+                    },
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: "Ocupação (%)",
+                            color: "#66736a",
+                            font: { weight: "600" },
+                        },
+                        ticks: {
+                            color: "#748078",
+                            callback: function (value) {
+                                return `${value}%`;
+                            },
+                            stepSize: 20,
+                        },
+                        grid: { color: "rgba(30, 60, 40, 0.08)" },
+                    },
+                },
+            },
         });
 
+        function atualizarKpiNivelOcupacao(nivelOcupacao) {
+            const cardNivel = document.getElementById("kpiNivelCard");
+            cardNivel.classList.remove("nivel-risco", "nivel-normal", "nivel-atencao");
 
-</script>
+            let classeNivel = "nivel-normal";
+            if (nivelOcupacao === "Risco") {
+                classeNivel = "nivel-risco";
+            } else if (nivelOcupacao === "Atenção") {
+                classeNivel = "nivel-atencao";
+            }
+
+            cardNivel.classList.add(classeNivel);
+            document.getElementById("kpiNivelRisco").textContent = nivelOcupacao;
+        }
+
+        function carregarDadosDashboard(periodo) {
+            fetch(`/medidas/dashboard/usuario/${idUsuario}?periodo=${periodo}`, {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json",
+                    "x-usuario-id": idUsuario,
+                },
+            })
+                .then(function (resposta) {
+                    if (resposta.status === 204) {
+                        throw new Error("Nenhuma leitura encontrada para este usuário.");
+                    }
+
+                    if (!resposta.ok) {
+                        throw new Error("Falha ao carregar dashboard.");
+                    }
+
+                    return resposta.json();
+                })
+                .then(function (dados) {
+                    const kpis = dados.kpis;
+
+                    document.getElementById("kpiVolume").textContent = `${kpis.estoqueAtualTon.toLocaleString("pt-BR", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                    })} t`;
+
+                    document.getElementById("kpiOcupacao").textContent = `${kpis.capacidadeOcupadaPercentual.toLocaleString("pt-BR", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                    })}%`;
+
+                    document.getElementById("kpiValorMonetario").textContent = kpis.valorMonetario.toLocaleString("pt-BR", {
+                        style: "currency",
+                        currency: "BRL",
+                    });
+
+                    document.getElementById("barraOcupacao").style.width = `${Math.max(0, Math.min(100, kpis.capacidadeOcupadaPercentual))}%`;
+                    atualizarKpiNivelOcupacao(kpis.nivelOcupacao);
+
+                    document.getElementById("nomeSiloResumo").textContent = dados.silo.nomeSilo;
+                    document.getElementById("capacidadeUtilizadaResumo").textContent = `${kpis.capacidadeUtilizadaTon.toLocaleString("pt-BR", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                    })}`;
+
+                    document.getElementById("espacoDisponivelResumo").textContent = `${kpis.espacoDisponivelTon.toLocaleString("pt-BR", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                    })}`;
+
+                    if (kpis.statusSilo === 1) {
+                        document.getElementById("statusSiloTexto").textContent = "Monitoramento ativo";
+                        document.getElementById("statusSiloDetalhe").textContent = "Indicadores disponíveis";
+                    } else {
+                        document.getElementById("statusSiloTexto").textContent = "Monitoramento inativo";
+                        document.getElementById("statusSiloDetalhe").textContent = "Verificar configuração do silo";
+                    }
+
+                    grafico.data.labels = dados.historico.map((item) => item.momentoGrafico);
+                    grafico.data.datasets[0].data = dados.historico.map((item) => item.ocupacaoPercentual);
+                    grafico.update();
+                })
+                .catch(function (erro) {
+                    console.error(erro);
+                    alert("Não foi possível carregar os dados do dashboard.");
+                });
+        }
+
+        filtroPeriodo.addEventListener("change", function () {
+            carregarDadosDashboard(Number(this.value));
+        });
+
+        carregarDadosDashboard(Number(filtroPeriodo.value));
+    </script>

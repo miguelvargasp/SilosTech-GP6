@@ -1,5 +1,4 @@
 var usuarioModel = require("../models/usuarioModel");
-var aquarioModel = require("../models/aquarioModel");
 
 function autenticar(req, res) {
     var email = req.body.emailServer;
@@ -21,11 +20,12 @@ function autenticar(req, res) {
                     }
                         if(resultadoAutenticar.length>0){
                             res.json({
-                                id:resultadoAutenticar[0].id,
-                                nome:resultadoAutenticar[0].nome,
-                                email:resultadoAutenticar[0].email,
-                                senha:resultadoAutenticar[0].senha,
-                                telefone:resultadoAutenticar[0].telefone
+                                id: resultadoAutenticar[0].idCliente,
+                                nome: resultadoAutenticar[0].nomeCliente,
+                                email: resultadoAutenticar[0].emailCliente,
+                                telefone: resultadoAutenticar[0].telefoneCliente,
+                                fkEmpresa: resultadoAutenticar[0].fkEmpresa,
+                                permissao: resultadoAutenticar[0].permissaoCliente
                             });
                     }
                     else if(resultadoAutenticar.length==0){
@@ -50,9 +50,10 @@ function cadastrar(req, res) {
     // Crie uma variável que vá recuperar os valores do arquivo cadastro.html
     var nome = req.body.nomeServer;
     var email = req.body.emailServer;
- var telefone = req.body.telefoneServer;
+    var telefone = req.body.telefoneServer;
     var senha = req.body.senhaServer;
-    
+    var fkEmpresa = req.body.fkEmpresaServer;
+    var permissao = req.body.permissaoServer;
 
 
     // Faça as validações dos valores
@@ -66,11 +67,18 @@ function cadastrar(req, res) {
     else if (senha == undefined) {
         res.status(400).send("Sua senha está undefined!");
     }
+    else if (fkEmpresa == undefined) {
+        res.status(400).send("fkEmpresa está undefined!");
+    }
    
      else {
 
         // Passe os valores como parâmetro e vá para o arquivo usuarioModel.js
-        usuarioModel.cadastrar(nome, email,telefone, senha)
+        if (permissao == undefined) {
+            permissao = 2;
+        }
+
+        usuarioModel.cadastrar(nome, email, telefone, senha, fkEmpresa, permissao)
             .then(
                 function (resultado) {
                     res.json(resultado);

@@ -1,128 +1,146 @@
-// importa os bibliotecas necessários
-const serialport = require('serialport');
-const express = require('express');
-const mysql = require('mysql2');
+const serialport = require("serialport");
+const express = require("express");
+const mysql = require("mysql2");
 
-// constantes para configurações
-const SERIAL_BAUD_RATE = 9600;
-const SERVIDOR_PORTA = 3300;
+const SERIAL_BAUD_RATE = Number(process.env.SERIAL_BAUD_RATE || 9600);
+const SERVIDOR_PORTA = Number(process.env.SERVIDOR_PORTA || 3300);
+const HABILITAR_OPERACAO_INSERIR =
+  (process.env.HABILITAR_OPERACAO_INSERIR || "true").toLowerCase() === "true";
 
-// habilita ou desabilita a inserção de dados no banco de dados
-const HABILITAR_OPERACAO_INSERIR = true;
+const SENSOR_IDS = (process.env.SENSOR_IDS || "1,2,3")
+  .split(",")
+  .map((id) => Number(id.trim()))
+  .filter((id) => Number.isInteger(id) && id > 0);
 
-// função para comunicação serial
-const serial = async (
-    valoresSensorDigital,
-) => {
+const DB_CONFIG = {
+  host: process.env.DB_HOST || "localhost",
+  user: process.env.DB_USER || "aluno",
+  password: process.env.DB_PASSWORD || "Sptech#2024",
+  database: process.env.DB_DATABASE || "db_silostech",
+  port: Number(process.env.DB_PORT || 3307),
+};
 
-    // conexão com o banco de dados MySQL
-    let poolBancoDados = mysql.createPool(
-        {
-            host: 'localhost',
-            user: 'aluno',
-            password: 'Sptech#2024',
-            database: 'db_silostech',
-            port: 3307
-        }
-    ).promise();
+const valoresSensorDigital = [];
+const app = express();
+let poolBancoDados = null;
+let arduinoConectado = null;
+let tentativaReconexao = null;
 
-    // lista as portas seriais disponíveis e procura pelo Arduino
+function criarPoolBancoDados() {
+  if (!poolBancoDados) {
+    poolBancoDados = mysql.createPool(DB_CONFIG).promise();
+  }
+
+  return poolBancoDados;
+}
+
+async function inserirLeiturasBanco(valorLeitura) {
+  if (!HABILITAR_OPERACAO_INSERIR || SENSOR_IDS.length === 0) {
+    return;
+  }
+
+  try {
+    const pool = criarPoolBancoDados();
+
+    for (const fkSensor of SENSOR_IDS) {
+      await pool.execute(
+        "INSERT INTO leitura (valorLeitura, fkSensor) VALUES (?, ?)",
+        [valorLeitura, fkSensor]
+      );
+      console.log("valor inserido no banco:", valorLeitura, "fkSensor:", fkSensor);
+    }
+  } catch (erro) {
+    console.error("Falha ao inserir leitura no banco:", erro.code || erro.message);
+  }
+}
+
+function agendarReconexao() {
+  if (tentativaReconexao) {
+    return;
+  }
+
+  tentativaReconexao = setTimeout(async () => {
+    tentativaReconexao = null;
+    await iniciarComunicacaoSerial();
+  }, 3000);
+}
+
+async function iniciarComunicacaoSerial() {
+  try {
     const portas = await serialport.SerialPort.list();
-    const portaArduino = portas.find((porta) => porta.vendorId == 2341 && porta.productId == 43);
+    const portaArduino = portas.find(
+      (porta) => porta.vendorId == 2341 && porta.productId == 43
+    );
+
     if (!portaArduino) {
-        throw new Error('O arduino não foi encontrado em nenhuma porta serial');
+      console.warn("Arduino não encontrado. Nova tentativa em 3 segundos.");
+      agendarReconexao();
+      return;
     }
 
-    // configura a porta serial com o baud rate especificado
-    const arduino = new serialport.SerialPort(
-        {
-            path: portaArduino.path,
-            baudRate: SERIAL_BAUD_RATE
-        }
-    );
-
-    // evento quando a porta serial é aberta
-    arduino.on('open', () => {
-        console.log(`A leitura do arduino foi iniciada na porta ${portaArduino.path} utilizando Baud Rate de ${SERIAL_BAUD_RATE}`);
+    arduinoConectado = new serialport.SerialPort({
+      path: portaArduino.path,
+      baudRate: SERIAL_BAUD_RATE,
     });
 
-    // processa os dados recebidos do Arduino
-    arduino.pipe(new serialport.ReadlineParser({ delimiter: '\r\n' })).on('data', async (data) => {
-        console.log(data);
-        const valores = data.split(';');
-        const sensorDigital = parseInt(valores[0]);
+    arduinoConectado.on("open", () => {
+      console.log(
+        `A leitura do arduino foi iniciada na porta ${portaArduino.path} utilizando Baud Rate de ${SERIAL_BAUD_RATE}`
+      );
+    });
 
-        // armazena os valores dos sensores nos arrays correspondentes
+    arduinoConectado.on("close", () => {
+      console.warn("Conexão serial encerrada. Tentando reconectar...");
+      arduinoConectado = null;
+      agendarReconexao();
+    });
+
+    arduinoConectado.on("error", (mensagem) => {
+      console.error("Erro no arduino:", mensagem.message || mensagem);
+      arduinoConectado = null;
+      agendarReconexao();
+    });
+
+    arduinoConectado
+      .pipe(new serialport.ReadlineParser({ delimiter: "\r\n" }))
+      .on("data", async (data) => {
+        const valorRecebido = data.split(";")[0];
+        const sensorDigital = Number.parseInt(valorRecebido, 10);
+
+        if (Number.isNaN(sensorDigital)) {
+          console.warn("Leitura inválida recebida do Arduino:", data);
+          return;
+        }
+
         valoresSensorDigital.push(sensorDigital);
+        console.log("Leitura recebida:", sensorDigital);
 
-        // insere os dados no banco de dados (se habilitado)
-        if (HABILITAR_OPERACAO_INSERIR) {
-
-            // este insert irá inserir os dados na tabela "medida"
-            await poolBancoDados.execute(
-                'INSERT INTO leitura (valorLeitura, fkSensor) VALUES (?, ?)',
-                [sensorDigital, 1]
-            );
-            console.log("valores inseridos no banco: ", sensorDigital);
-
-            await poolBancoDados.execute(
-                'INSERT INTO leitura (valorLeitura, fkSensor) VALUES (?, ?)',
-                [sensorDigital + 160, 2]
-            );
-            console.log("valores inseridos no banco: ", sensorDigital + 160);
-
-            await poolBancoDados.execute(
-                'INSERT INTO leitura (valorLeitura, fkSensor) VALUES (?, ?)',
-                [sensorDigital + 240, 3]
-            );
-            console.log("valores inseridos no banco: ", sensorDigital + 240);
-
-        }
-
-    });
-
-    // evento para lidar com erros na comunicação serial
-    arduino.on('error', (mensagem) => {
-        console.error(`Erro no arduino (Mensagem: ${mensagem}`)
-    });
+        await inserirLeiturasBanco(sensorDigital);
+      });
+  } catch (erro) {
+    console.error("Erro ao iniciar comunicação serial:", erro.message);
+    agendarReconexao();
+  }
 }
 
-// função para criar e configurar o servidor web
-const servidor = (
-    valoresSensorDigital
-) => {
-    const app = express();
+function iniciarServidor() {
+  app.use((request, response, next) => {
+    response.header("Access-Control-Allow-Origin", "*");
+    response.header("Access-Control-Allow-Headers", "Origin, Content-Type, Accept");
+    next();
+  });
 
-    // configurações de requisição e resposta
-    app.use((request, response, next) => {
-        response.header('Access-Control-Allow-Origin', '*');
-        response.header('Access-Control-Allow-Headers', 'Origin, Content-Type, Accept');
-        next();
-    });
+  app.get("/sensores/digital", (_, response) => {
+    return response.json(valoresSensorDigital);
+  });
 
-    // inicia o servidor na porta especificada
-    app.listen(SERVIDOR_PORTA, () => {
-        console.log(`API executada com sucesso na porta ${SERVIDOR_PORTA}`);
-    });
-
-    // define os endpoints da API para cada tipo de sensor
-    app.get('/sensores/digital', (_, response) => {
-        return response.json(valoresSensorDigital);
-    });
+  app.listen(SERVIDOR_PORTA, () => {
+    console.log(`API executada com sucesso na porta ${SERVIDOR_PORTA}`);
+    console.log("SENSOR_IDS configurados:", SENSOR_IDS.join(", "));
+  });
 }
 
-// função principal assíncrona para iniciar a comunicação serial e o servidor web
 (async () => {
-    // arrays para armazenar os valores dos sensores
-    const valoresSensorDigital = [];
-
-    // inicia a comunicação serial
-    await serial(
-        valoresSensorDigital
-    );
-
-    // inicia o servidor web
-    servidor(
-        valoresSensorDigital
-    );
+  iniciarServidor();
+  await iniciarComunicacaoSerial();
 })();

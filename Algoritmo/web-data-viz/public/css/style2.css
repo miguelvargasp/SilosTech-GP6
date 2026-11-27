@@ -341,6 +341,54 @@ body.dash2 {
     color: #c65348;
 }
 
+.dash2 .kpi-card.nivel-risco {
+    border-left: 4px solid #d65b4d;
+    border-color: #f2e5e2;
+}
+
+.dash2 .kpi-card.nivel-risco .kpi-topo span:first-child,
+.dash2 .kpi-card.nivel-risco h2,
+.dash2 .kpi-card.nivel-risco .texto-alerta {
+    color: #c65348;
+}
+
+.dash2 .kpi-card.nivel-risco .kpi-topo .kpi-icone {
+    color: #c65348;
+    background: #faecea;
+}
+
+.dash2 .kpi-card.nivel-normal {
+    border-left: 4px solid #23833b;
+    border-color: #e1eee3;
+}
+
+.dash2 .kpi-card.nivel-normal .kpi-topo span:first-child,
+.dash2 .kpi-card.nivel-normal h2,
+.dash2 .kpi-card.nivel-normal .texto-alerta {
+    color: #23833b;
+}
+
+.dash2 .kpi-card.nivel-normal .kpi-topo .kpi-icone {
+    color: #23833b;
+    background: #eaf5ec;
+}
+
+.dash2 .kpi-card.nivel-atencao {
+    border-left: 4px solid #d48b00;
+    border-color: #f2e9d8;
+}
+
+.dash2 .kpi-card.nivel-atencao .kpi-topo span:first-child,
+.dash2 .kpi-card.nivel-atencao h2,
+.dash2 .kpi-card.nivel-atencao .texto-alerta {
+    color: #a66c00;
+}
+
+.dash2 .kpi-card.nivel-atencao .kpi-topo .kpi-icone {
+    color: #a66c00;
+    background: #fbf1dc;
+}
+
 /* barra de progresso: trilho (div) + preenchimento (span) */
 .dash2 .barra-progresso {
     width: 100%;

@@ -123,14 +123,71 @@
   function salvarSilo() {
     let nomeSilo = inp_nome_silo.value;
     let capacidade = inp_capacidade.value;
-    let altura = inp_altura.value;
+    let codigoSensor = inp_sensor.value;
 
-    if (nomeSilo == "" || tipoGrao == "" || capacidade == "" || altura == "") {
+    let fkEmpresa = sessionStorage.FK_EMPRESA_CADASTRO;
+    let idUsuarioCadastro = sessionStorage.ID_USUARIO_CADASTRO;
+
+    if (nomeSilo == "" || capacidade == "") {
       alert("Preencha todos os campos obrigatórios do silo!");
       return false;
     }
 
-    alert("Silo configurado com sucesso! Abrindo o painel...");
-    window.location.href = "dashboard2.html";
+    if (!fkEmpresa || !idUsuarioCadastro) {
+      alert("Sessão de cadastro incompleta. Refaça o fluxo de cadastro.");
+      window.location.href = "cadEmpresa.html";
+      return false;
+    }
+
+    fetch("/silos/cadastrar", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        nomeSiloServer: nomeSilo,
+        capacidadeServer: capacidade,
+        fkEmpresaServer: fkEmpresa,
+        codigoSensorServer: codigoSensor
+      })
+    })
+      .then(function (resposta) {
+        if (!resposta.ok) {
+          throw new Error("Erro ao cadastrar silo.");
+        }
+
+        return resposta.json();
+      })
+      .then(function (siloCriado) {
+        return fetch("/usuarios-silos/vincular", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            fkUsuario: idUsuarioCadastro,
+            fkSilo: siloCriado.idSilo,
+            nivelAcesso: 2,
+            receberAlerta: 1
+          })
+        });
+      })
+      .then(function (respostaVinculo) {
+        if (!respostaVinculo.ok) {
+          throw new Error("Erro ao vincular usuário ao silo.");
+        }
+
+        sessionStorage.ID_USUARIO = idUsuarioCadastro;
+        sessionStorage.FK_EMPRESA = fkEmpresa;
+
+        alert("Silo configurado com sucesso! Abrindo o painel...");
+        window.location.href = "dashboard2.html";
+      })
+      .catch(function (erro) {
+        console.error(erro);
+        alert("Não foi possível concluir o cadastro do silo.");
+      });
+
+    return false;
   }
 </script>

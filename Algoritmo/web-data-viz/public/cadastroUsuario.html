@@ -123,6 +123,13 @@
         
       }
       else {
+        const fkEmpresaCadastro = sessionStorage.FK_EMPRESA_CADASTRO;
+
+        if (!fkEmpresaCadastro) {
+          alert("Empresa não encontrada na sessão. Refaça o cadastro da empresa.");
+          window.location.href = "cadEmpresa.html";
+          return false;
+        }
 
         fetch("/usuarios/cadastrar", {
           method: "POST",
@@ -134,6 +141,8 @@
             emailServer: email,
             telefoneServer: telefone,
             senhaServer: senha,
+            fkEmpresaServer: fkEmpresaCadastro,
+            permissaoServer: 2,
           }),
         })
 
@@ -141,17 +150,17 @@
             console.log("resposta: ", resposta);
 
             if (resposta.ok) {
-    
+              return resposta.json();
+            }
 
-             
+            throw "Houve um erro ao tentar realizar o cadastro!";
+          })
+          .then(function (resultado) {
+              sessionStorage.ID_USUARIO_CADASTRO = resultado.insertId;
+
               setTimeout(() => {
                 window.location = "cadSilo.html";
               }, "2000");
-
-  
-            } else {
-              throw "Houve um erro ao tentar realizar o cadastro!";
-            }
           })
           .catch(function (resposta) {
             console.log(`#ERRO: ${resposta}`);

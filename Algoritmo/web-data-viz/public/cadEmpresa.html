@@ -130,7 +130,36 @@
       return false;
     }
 
-    alert("Empresa cadastrada com sucesso!");
-    window.location.href = "cadastroNovo.html";
+    fetch("/empresas/cadastrar", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        cnpj: cnpjVar.replace(/\D/g, ""),
+        razaoSocial: razaoVar
+      })
+    })
+      .then(function (resposta) {
+        if (!resposta.ok) {
+          throw new Error("Não foi possível cadastrar a empresa.");
+        }
+
+        return resposta.json();
+      })
+      .then(function (resultado) {
+        sessionStorage.FK_EMPRESA_CADASTRO = resultado.insertId;
+        sessionStorage.CIDADE_EMPRESA = cidadeVar;
+        sessionStorage.ESTADO_EMPRESA = estadoVar;
+
+        alert("Empresa cadastrada com sucesso!");
+        window.location.href = "cadastroUsuario.html";
+      })
+      .catch(function (erro) {
+        console.error(erro);
+        alert("Erro ao cadastrar empresa.");
+      });
+
+    return false;
   }
 </script>

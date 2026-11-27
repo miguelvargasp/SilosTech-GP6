@@ -22,13 +22,15 @@ function executar(instrucao) {
         conexao.query(instrucao, function (erro, resultados) {
             conexao.end();
             if (erro) {
+                console.error("Erro SQL:", erro.sqlMessage || erro.message);
                 reject(erro);
+                return;
             }
-            console.log(resultados);
+            console.log("Query executada com sucesso. Linhas afetadas/retornadas:", resultados.length || resultados.affectedRows || 0);
             resolve(resultados);
         });
         conexao.on('error', function (erro) {
-            return ("ERRO NO MySQL SERVER: ", erro.sqlMessage);
+            console.error("ERRO NO MySQL SERVER:", erro.sqlMessage || erro.message);
         });
     });
 }
