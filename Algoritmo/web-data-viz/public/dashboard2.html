@@ -523,6 +523,11 @@
                 },
             })
                 .then(function (resposta) {
+                    if (resposta.status === 401) {
+                        window.location.href = "login.html";
+                        return;
+                    }
+
                     if (resposta.status === 204) {
                         throw new Error("Nenhuma leitura encontrada para este usuário.");
                     }
@@ -588,4 +593,8 @@
         });
 
         carregarDadosDashboard(Number(filtroPeriodo.value));
+
+        setInterval(function () {
+            carregarDadosDashboard(Number(filtroPeriodo.value));
+        }, 10000);
     </script>
