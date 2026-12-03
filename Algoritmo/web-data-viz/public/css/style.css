@@ -1734,5 +1734,259 @@ select:focus {
   font-weight: 600;
 }
 
-/* Responsividade Dashboard */
+/* ===== PÁGINA CALCULADORA FINANCEIRA ===== */
+.calc-pagina {
+  background-color: #f7f5ef;
+  padding: 50px 60px 80px 60px;
+  flex: 1;
+}
+
+.calc-conteudo {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.calc-cabecalho {
+  margin-bottom: 35px;
+}
+
+.calc-cabecalho h1 {
+  font-size: 38px;
+  color: #0f221a;
+  font-weight: 700;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.calc-cabecalho p {
+  font-size: 16px;
+  color: #526078;
+}
+
+.calc-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 30px;
+}
+
+.calc-card-inputs {
+  background-color: #ffffff;
+  width: 50%;
+  padding: 40px;
+  border-radius: 18px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+}
+
+.calc-card-inputs h2 {
+  font-size: 22px;
+  color: #0f221a;
+  margin-bottom: 6px;
+}
+
+.calc-sub-card {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 28px;
+}
+
+.calc-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+}
+
+.campo-full {
+  grid-column: span 2;
+}
+
+.btn-calc {
+  margin-top: 8px;
+  margin-bottom: 14px;
+  padding: 15px;
+  font-size: 15px;
+}
+
+.calc-aviso {
+  font-size: 12px;
+  color: #8fa698;
+}
+
+.calc-card-resultado {
+  background-color: #0f221a;
+  color: #ffffff;
+  width: 50%;
+  padding: 40px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.resultado-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.resultado-vazio h2 {
+  font-size: 46px;
+  color: #ffffff;
+  margin: 10px 0 14px 0;
+}
+
+.resultado-vazio p {
+  color: #b0c4b8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.valor-destaque {
+  font-size: 44px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.sub-destaque {
+  font-size: 13px;
+  color: #b0c4b8;
+}
+
+.resumo-metricas {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.metrica-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.metrica-valor {
+  font-size: 24px;
+  font-weight: 700;
+  color: #bce869;
+}
+
+.metrica-label {
+  font-size: 13px;
+  color: #b0c4b8;
+}
+
+.metrica-comparativo {
+  display: flex;
+  justify-content: space-between;
+  background-color: #162e24;
+  padding: 14px 16px;
+  border-radius: 10px;
+  gap: 15px;
+}
+
+.metrica-comparativo small {
+  font-size: 11px;
+  color: #8fa698;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.metrica-comparativo p {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.texto-perda {
+  color: #f87171;
+}
+
+.texto-ganho {
+  color: #bce869;
+}
+
+.titulo-projecao {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #8fa698;
+  margin-bottom: 10px;
+}
+
+.lista-meses-scroll {
+  max-height: 155px;
+  overflow-y: auto;
+  background-color: #162e24;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lista-meses-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.lista-meses-scroll::-webkit-scrollbar-thumb {
+  background-color: #26473a;
+  border-radius: 10px;
+}
+
+.linha-mes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.linha-mes:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.mes-nome {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.mes-valores {
+  color: #b0c4b8;
+}
+
+.btn-calc-cta {
+  text-align: center;
+  display: block;
+  width: 100%;
+  margin-top: auto;
+}
+
+@media (max-width: 900px) {
+  .calc-pagina {
+    padding: 35px 20px;
+  }
+
+  .calc-grid {
+    flex-direction: column;
+  }
+
+  .calc-card-inputs,
+  .calc-card-resultado {
+    width: 100%;
+    padding: 28px 22px;
+  }
+
+  .calc-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .campo-full {
+    grid-column: span 1;
+  }
+}
 

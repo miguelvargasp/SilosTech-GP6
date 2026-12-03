@@ -1,139 +1,201 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora</title>
+    <title>SilosTech - Calculadora Financeira</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="torso">
+    <div class="container">
+
         <div class="cima">
-            <img src="assets/logo.png" class="img">
+            <img src="assets/logo.png" alt="SilosTech" class="img">
+
+            <div class="menu-links">
+                <a href="index.html">Início</a>
+                <a href="soluçao.html">A solução</a>
+                <a href="sobre.html">Sobre nós</a>
+                <a href="calculadora.html" class="ativo">Calculadora</a>
+            </div>
+
             <div class="secao">
-                <h4><a href="homeLog.html">Home</a></h4>
-                <h4><a href="calculadora.html">Calculadora financeira</a></h4>
-                <h4><a href="dashboard.html">Dashboard </a></h4>
+                <a href="login.html" class="link-entrar">Entrar</a>
+                <a href="cadEmpresa.html" class="btn-topo">Cadastrar Empresa</a>
             </div>
         </div>
 
-        <div class="meio">
-            <h1 class="texto">Calculadora Financeira</h1>
-            <span>
-                Capacidade do silo (toneladas):
-                <input id="input_capacidade"><br>
-            </span>
-            
-            <span>
-                Porcentagem ocupada do silo:
-                <input id="input_ocupacao"><br>
-            </span>
-            
-            <span>
-                Preço da tonelada da soja:
-                <input id="input_preco"><br>
-            
-            </span>
-        
-            <span>
-                Perda estimada sem monitoramento (%):
-                <input id="input_perda_sem"><br>
-            </span>
-            
-            <span>
-                Perda estimada com monitoramentos (%):
-                <input id="input_perda_com"><br>
-            </span>
-            
+        <div class="calc-pagina">
+            <div class="calc-conteudo">
+                <div class="calc-cabecalho">
+                    <span class="sub-topo">CALCULADORA FINANCEIRA</span>
+                    <h1>Quanto a sua operação pode economizar?</h1>
+                    <p>Explore um cenário de redução de perdas com as informações da sua armazenagem.</p>
+                </div>
 
+                <div class="calc-grid">
+                    <div class="calc-card-inputs">
+                        <h2>Dados da sua operação</h2>
+                        <p class="calc-sub-card">Preencha os dados da sua armazenagem para simular.</p>
 
-            <button onclick="calcular()" class="botao">Calcular</button> <br>
-            <div id="div_exibir" class="mensagem"></div>
+                        <div class="calc-form-grid">
+                            <div class="grupo-campo">
+                                <label class="campo" for="input_capacidade">Capacidade do silo (toneladas)</label>
+                                <input type="number" id="input_capacidade" class="digitar" placeholder="Ex: 1200">
+                            </div>
+
+                            <div class="grupo-campo">
+                                <label class="campo" for="input_ocupacao">Porcentagem ocupada do silo</label>
+                                <input type="number" id="input_ocupacao" class="digitar" placeholder="Ex: 80">
+                            </div>
+
+                            <div class="grupo-campo">
+                                <label class="campo" for="input_preco">Preço da tonelada da soja</label>
+                                <input type="number" id="input_preco" class="digitar" placeholder="Ex: 1350">
+                            </div>
+
+                            <div class="grupo-campo">
+                                <label class="campo" for="input_perda_sem">Perda estimada sem monitoramento (%)</label>
+                                <input type="number" id="input_perda_sem" class="digitar" placeholder="Ex: 3.5">
+                            </div>
+
+                            <div class="grupo-campo campo-full">
+                                <label class="campo" for="input_perda_com">Perda estimada com monitoramentos (%)</label>
+                                <input type="number" id="input_perda_com" class="digitar" placeholder="Ex: 0.5">
+                            </div>
+                        </div>
+
+                        <button onclick="calcular()" class="botao btn-calc">Simular economia &rarr;</button>
+                        <span class="calc-aviso">Estimativa ilustrativa, não uma garantia de resultado.</span>
+                    </div>
+
+                    <div class="calc-card-resultado">
+                        <div id="div_exibir" class="resultado-wrapper">
+                            <span class="tag-topo">SEU POTENCIAL DE ECONOMIA</span>
+                            <div class="resultado-vazio">
+                                <h2>R$ 0,00</h2>
+                                <p>Preencha os dados ao lado e clique em <b>Simular economia</b> para ver a projeção da sua safra e o acumulado dos 12 meses.</p>
+                            </div>
+                        </div>
+
+                        <a href="cadEmpresa.html" class="btn-verde-limao btn-calc-cta">Quero monitorar meus silos &rarr;</a>
+                    </div>
+                </div>
+            </div>
         </div>
-        
+
         <div class="baixo">
-      <div class="contatos">
-        <div class="coluna-1">
-        <img src="silos.png" alt="" class="img">
-        <p>Tecnologia de hardware e software IoT dedicada ao <br> agronegócio de alta produtividade. Sensores <br> precisos, decisões rápidas.</p>
+            <div class="contatos">
+                <div class="coluna-1">
+                    <img src="assets/silos.png" alt="SilosTech" class="img">
+                    <p>Tecnologia no campo.<br>Inteligência para o seu estoque.</p>
+                </div>
+
+                <div class="coluna-2">
+                    <span class="titulo-rodape">EXPLORE</span>
+                    <div class="links-duplos">
+                        <a href="soluçao.html" class="inferior">A solução</a>
+                        <a href="sobre.html" class="inferior">Sobre nós</a>
+                        <a href="calculadora.html" class="inferior">Calculadora</a>
+                        <a href="login.html" class="inferior">Entrar</a>
+                    </div>
+                </div>
+
+                <div class="coluna-3">
+                    <span class="titulo-rodape">FALE COM A SILOSTECH</span>
+                    <p>contato@silostech.com.br</p>
+                    <p>+55 (11) 4002-8922</p>
+                </div>
+            </div>
+
+            <div class="direitos">
+                <p>&copy; 2026 SilosTech. Todos os direitos reservados.</p>
+                <div class="direitos-links">
+                    <a href="#" class="inferior">Política de Privacidade</a>
+                    <a href="#" class="inferior">Termos de Serviço</a>
+                </div>
+            </div>
         </div>
-        <div class="coluna-2">
-          <h2>Links Rápidos</h2>
-          <p> <a href="sobre.html" class="inferior"> Sobre Nós</a></p>
-          <p> <a href="calculadora.html" class="inferior">Calculadora</a></p>
-          <p><a href="Monitoramento.html"class="inferior">Monitoramento</a></p>
-          
-        </div>
-        <div class="coluna-3">
-          <h2>Contato</h2>
-          <p>contato@silostech.com.br</p>
-          <p>+55 (11) 4002-8922</p>
-          <p>São Paulo, São Paulo - Brasil</p>
-        </div>
-      </div>
-      <div class="direitos">
-        <p>© 2026 SilosTech. Todos os direitos reservados.</p>
-        <p>Política de Privacidade</p>
-        <p>Termos de Serviço</p>
-      </div>
+
     </div>
 
-        
-    </div> 
-</body>
-<script>
+    <script>
+        function calcular() {
+            let capacidade = Number(input_capacidade.value);
+            let ocupacao = Number(input_ocupacao.value);
+            let preco = Number(input_preco.value);
+            let mensagem = "";
+            let perdaSem = Number(input_perda_sem.value);
+            let perdaCom = Number(input_perda_com.value);
+            let toneladas = capacidade * (ocupacao / 100);
 
-    function calcular(){
+            let valorSoja = toneladas * preco;
+            let valorPerdaSem = valorSoja * (perdaSem / 100);
+            let valorPerdaCom = valorSoja * (perdaCom / 100);
+            let reducaoPerda = valorPerdaSem - valorPerdaCom;
+            let valorPreservado = valorSoja - valorPerdaCom;
+            let mes = 1;
+            let perdaMesSem = 0;
+            let perdaMesCom = 0;
+            let linhasMeses = "";
 
-        let capacidade = Number(input_capacidade.value);
-        let ocupacao = Number(input_ocupacao.value);
-        let preco = Number(input_preco.value);
-        let mensagem = "";
-        let perdaSem = Number(input_perda_sem.value);
-        let perdaCom = Number(input_perda_com.value);
-        let toneladas = capacidade * (ocupacao / 100);
+            while (mes <= 12) {
+                perdaMesSem += (valorPerdaSem / 12);
+                perdaMesCom += (valorPerdaCom / 12);
 
-        let valorSoja = toneladas * preco;
-        let valorPerdaSem = valorSoja * (perdaSem / 100);
-        let valorPerdaCom = valorSoja * (perdaCom / 100);
-        let reducaoPerda = valorPerdaSem - valorPerdaCom;
-        let valorPreservado = valorSoja - valorPerdaCom;
-        let mes = 1
-        let perdaMesSem = 0;
-        let perdaMesCom = 0;
+                linhasMeses += `
+                <div class="linha-mes">
+                    <span class="mes-nome">Mês ${mes}</span>
+                    <span class="mes-valores">
+                        Sem sensor: <b class="texto-perda">R$ ${perdaMesSem.toFixed(2)}</b> |
+                        Com SilosTech: <b class="texto-ganho">R$ ${perdaMesCom.toFixed(2)}</b>
+                    </span>
+                </div>`;
+                mes++;
+            }
 
-        while(mes<=12){
-        perdaMesSem += (valorPerdaSem / 12);
-        perdaMesCom += (valorPerdaCom / 12);
-        
-        mensagem += `<b>Mês ${mes}:</b> Sem sensor: <span style="color: #902323;">R$ ${perdaMesSem.toFixed(2)}</span> | Com SilosTech: <span style="color: #239023;">R$ ${perdaMesCom.toFixed(2)}</span><br>`;
-        mes++;
+            let percReducao = (((valorPerdaCom / valorPerdaSem) - 1) * 100).toFixed(2);
+
+            mensagem = `
+                <span class="tag-topo">REDUÇÃO ESTIMADA DE PERDAS</span>
+                <h2 class="valor-destaque">R$ ${reducaoPerda.toFixed(2)}</h2>
+                <p class="sub-destaque">economia estimada na operação (${percReducao}%)</p>
+
+                <hr class="divisor-escuro">
+
+                <div class="resumo-metricas">
+                    <div class="metrica-item">
+                        <span class="metrica-valor">${toneladas.toFixed(2)} toneladas</span>
+                        <span class="metrica-label">Quantidade aproximada de soja (R$ ${valorSoja.toFixed(2)} armazenados)</span>
+                    </div>
+
+                    <div class="metrica-item">
+                        <span class="metrica-valor">R$ ${valorPreservado.toFixed(2)}</span>
+                        <span class="metrica-label">Valor da produção preservado</span>
+                    </div>
+
+                    <div class="metrica-comparativo">
+                        <div>
+                            <small>Perda sem monitoramento</small>
+                            <p class="texto-perda">R$ ${valorPerdaSem.toFixed(2)}</p>
+                        </div>
+                        <div>
+                            <small>Perda com monitoramento</small>
+                            <p class="texto-ganho">R$ ${valorPerdaCom.toFixed(2)}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="divisor-escuro">
+
+                <span class="titulo-projecao">ACUMULADO MÊS A MÊS (12 MESES)</span>
+                <div class="lista-meses-scroll">
+                    ${linhasMeses}
+                </div>
+            `;
+
+            div_exibir.innerHTML = mensagem;
         }
-
-        mensagem += `<br><br>
-        Quantidade aproximada de soja:
-        ${toneladas.toFixed(2)} toneladas <br><br>
-
-        Valor da soja armazenada:
-        <b style="color: #239023;">R$ ${valorSoja.toFixed(2)}</b> <br><br>
-
-        Possível perda sem monitoramento:
-        <b style="color: #902323;">R$ ${valorPerdaSem.toFixed(2)}</b> <br><br>
-
-        Possível perda com monitoramento:
-        <b style="color: #239023;">R$ ${valorPerdaCom.toFixed(2)}</b> <br><br>
-
-        Redução estimada de perdas:
-        <b style="color: #239023;">R$ ${reducaoPerda.toFixed(2)}</b> <br><br>
-
-        Valor da produção preservado:
-        <b style="color: #239023;">R$ ${valorPreservado.toFixed(2)}</b> <br><br>
-        
-        portcentagem de redução de perdas: 
-        <b style="color: #239023;">${(((valorPerdaCom/valorPerdaSem)-1)*100).toFixed(2)}%</b>
-        `;
-        
-        div_exibir.innerHTML=mensagem;
-    }
-        </script>
+    </script>
+</body>
 </html>
