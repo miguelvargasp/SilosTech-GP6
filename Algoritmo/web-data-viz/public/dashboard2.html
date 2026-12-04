@@ -18,16 +18,14 @@
             <img src="assets/logo.png" alt="SilosTech" class="img">
 
             <div class="menu-links">
-                <a href="index.html" class="ativo">Início</a>
-                <a href="soluçao.html">A solução</a>
-                <a href="sobre.html">Sobre nós</a>
-                <a href="calculadora.html">Calculadora</a>
+                <a href="index.html">sair</a>
+                <a href="soluçaoLog.html">A solução</a>
+                <a href="sobreLog.html">Sobre nós</a>
+                <a href="calculadoraLog.html">Calculadora</a>
+                
             </div>
 
-            <div class="secao">
-                <a href="login.html" class="link-entrar">Entrar</a>
-                <a href="cadastroNovo.html" class="btn-topo">Cadastro </a>
-            </div>
+          
         </div>
 
 
@@ -402,10 +400,10 @@
                 <div class="coluna-2">
                     <span class="titulo-rodape">EXPLORE</span>
                     <div class="links-duplos">
-                        <a href="soluçao.html" class="inferior">A solução</a>
-                        <a href="sobre.html" class="inferior">Sobre nós</a>
-                        <a href="calculadora.html" class="inferior">Calculadora</a>
-                        <a href="login.html" class="inferior">Entrar</a>
+                        <a href="soluçaoLog.html" class="inferior">A solução</a>
+                        <a href="sobreLog.html" class="inferior">Sobre nós</a>
+                        <a href="calculadoraLog.html" class="inferior">Calculadora</a>
+                        <a href="index.html" class="inferior">Sair</a>
                     </div>
                 </div>
 
@@ -429,9 +427,9 @@
         const filtroPeriodo = document.getElementById("filtroPeriodo");
         const idUsuario = sessionStorage.ID_USUARIO;
 
-        if (!idUsuario) {
-            window.location.href = "login.html";
-        }
+       // if (!idUsuario) {
+       //     window.location.href = "login.html";
+      //  }
 
         const grafico = new Chart(contextoGrafico, {
             type: "line",
