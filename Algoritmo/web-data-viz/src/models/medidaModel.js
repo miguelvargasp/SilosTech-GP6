@@ -46,24 +46,20 @@ function buscarHistoricoPorUsuario(fkUsuario, limiteLinhas) {
     SELECT *
     FROM (
       SELECT
-        l.idLeitura,
-        l.valorLeitura,
-        l.dataHoraLeitura,
-        DATE_FORMAT(l.dataHoraLeitura, '%d/%m') AS momentoGrafico,
-        s.idSilo,
-        s.nomeSilo,
-        s.capacidadeMaximaVolume,
-        s.statusSilo,
-        e.razaoSocial,
-        se.idSensor
-      FROM usuario_silo us
-      JOIN silo s ON s.idSilo = us.fkSilo
-      JOIN empresa e ON e.idEmpresa = s.fkEmpresa
-      JOIN sensor se ON se.fkSilo = s.idSilo
-      JOIN leitura l ON l.fkSensor = se.idSensor
-      WHERE us.fkUsuario = '${fkUsuario}'
-        AND us.ativo = 1
-      ORDER BY l.dataHoraLeitura DESC
+        idLeitura,
+        valorLeitura,
+        dataHoraLeitura,
+        momentoGrafico,
+        idSilo,
+        nomeSilo,
+        capacidadeMaximaVolume,
+        statusSilo,
+        razaoSocial,
+        idSensor
+      FROM vw_historico_leituras_usuario
+      WHERE fkUsuario = '${fkUsuario}'
+        AND ativoVinculo = 1
+      ORDER BY dataHoraLeitura DESC
       LIMIT ${limiteLinhas}
     ) historico
     ORDER BY historico.dataHoraLeitura ASC;

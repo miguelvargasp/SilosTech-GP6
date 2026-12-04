@@ -69,6 +69,27 @@ CREATE TABLE usuario_silo (
     CONSTRAINT chk_usuario_silo_ativo CHECK (ativo IN (0, 1))
 );
 
+DROP VIEW IF EXISTS vw_historico_leituras_usuario;
+CREATE VIEW vw_historico_leituras_usuario AS
+SELECT
+    us.fkUsuario,
+    us.ativo AS ativoVinculo,
+    l.idLeitura,
+    l.valorLeitura,
+    l.dataHoraLeitura,
+    DATE_FORMAT(l.dataHoraLeitura, '%d/%m') AS momentoGrafico,
+    s.idSilo,
+    s.nomeSilo,
+    s.capacidadeMaximaVolume,
+    s.statusSilo,
+    e.razaoSocial,
+    se.idSensor
+FROM usuario_silo us
+JOIN silo s ON s.idSilo = us.fkSilo
+JOIN empresa e ON e.idEmpresa = s.fkEmpresa
+JOIN sensor se ON se.fkSilo = s.idSilo
+JOIN leitura l ON l.fkSensor = se.idSensor;
+
 INSERT INTO empresa (razaoSocial, cnpjEmpresa) VALUES
 ('SilosTech Demo Ltda', '12345678000199');
 
