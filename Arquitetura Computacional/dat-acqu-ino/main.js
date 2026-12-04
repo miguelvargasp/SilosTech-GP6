@@ -13,7 +13,7 @@ const SENSOR_IDS = (process.env.SENSOR_IDS || "1,2,3")
   .filter((id) => Number.isInteger(id) && id > 0);
 
 const DB_CONFIG = {
-  host: process.env.DB_HOST || "localhost",
+  host: process.env.DB_HOST || "10.18.32.252",
   user: process.env.DB_USER || "aluno",
   password: process.env.DB_PASSWORD || "Sptech#2024",
   database: process.env.DB_DATABASE || "db_silostech",
